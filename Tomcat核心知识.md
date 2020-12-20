@@ -1,4 +1,3 @@
-# Tomcat架构剖析
 
 ## Tomcat系统架构
 
@@ -8,7 +7,7 @@ https://tomcat.apache.org/download-80.cgi
 
 
 
-#### 浏览器访问服务器的流程
+#### 1 浏览器访问服务器的流程
 
 - 用户发起请求
 - 浏览器发起TCP连接请求
@@ -24,7 +23,7 @@ https://tomcat.apache.org/download-80.cgi
 
 注意浏览器访问服务器使用的是HTTP协议，HTTP是应用层协议，用于定义数据通信的格式，具体的数据传输使用的是TCP/IP协议
 
-#### Tomcat请求处理流程
+#### 2 Tomcat请求处理流程
 
 Tomcat是一个HTTP服务器（能够接收并处理HTTP请求，因此是一个HTTP服务器）
 
@@ -45,7 +44,7 @@ Tomcat既按照Servlet规范要求去实现了Servlet容器，同时也具有HTT
 
 
 
-#### Tomcat Servlet容器处理流程
+#### 3 Tomcat Servlet容器处理流程
 
 ![image-20201216203812085](C:\Users\hgvgh\AppData\Roaming\Typora\typora-user-images\image-20201216203812085.png)
 
@@ -57,7 +56,7 @@ Tomcat既按照Servlet规范要求去实现了Servlet容器，同时也具有HTT
 - 调用该Servlet的service方法来处理请求，并将请求结果封装为ServletResponse对象；
 - 把  ServletResponse对象返回给HTTP服务器，HTTP服务器将数据返回客户端。
 
-#### Tomcat整体架构
+#### 4 Tomcat整体架构
 
 两个核心组件：
 
@@ -67,7 +66,7 @@ Tomcat既按照Servlet规范要求去实现了Servlet容器，同时也具有HTT
 
 
 
-#### Tomcat连接器组件Coyote
+#### 5 Tomcat连接器组件Coyote
 
 Coyote是Tomcat连接器组件的名称。客户端通过Coyote与服务器建立连接，发送请求并返回响应。
 
@@ -101,7 +100,7 @@ Coyote的组件：
 
 
 
-#### Tomcat Servlet容器Catalina
+#### 6 Tomcat Servlet容器Catalina
 
 Tomcat是由一系列可配置的组件构成的Web容器，而Catalina是Tomcat的Servlet容器。
 
@@ -203,8 +202,6 @@ URIEncoding="UTF-8" />
 
 
 
-
-
 host标签：
 
 - name：名称
@@ -233,3 +230,205 @@ host标签：
 
 访问：http://localhost:8080/web3/时，就会去加载C:\Users\hgvgh\Desktop\lagou\ROOT下面的内容。注意的是这里的文件路径不要有中文。
 
+
+
+
+
+## Tomcat类加载机制
+
+#### 1 JVM类加载机制
+
+类加载：字节码文件加载到JVM内存的过程。
+
+类加载器（classloader）：其实也是一个类，JVM启动的时候先把类加载器加载到内存中，其他的类交由类加载器去进行加载。
+
+
+
+JVM内置的类加载器：（这几个是父子关系）
+
+- 引导类加载器：C++编写，加载java核心库（rt.jar）
+- 扩展类加载器：JAVA编写，加载JAVA_HOME下面的类(ext/*.jar)
+- 系统类加载器：默认的类加载器，搜索环境变量classpath中指明的路径。
+
+此外，也可以自定义类加载器，继承系统类加载器，来加载指定路径的类文件。
+
+
+
+类加载流程：
+
+- 用户自己的类加载器，把加载请求传给父加载器，父加载器再传给其父加载器，一直到顶层加载器；
+- 最顶层的加载器首先针对其特定的位置加载，如果加载不到则转交给子类；
+- 如果一直到底层的类加载器都没有加载到，则会抛出ClassNotFoundDException。
+
+因此，如果在classpath和自定义目录下游相同的class文件，会优先加载classpath目录下的文件。
+
+
+
+#### 2 双亲委派机制
+
+- 定义
+
+当某个类加载器需要加载一个class文件时，首先会把任务委托给上级类加载器，递归这个操作，如果上级类加载器没加载到才会进行加载
+
+- 作用：
+  - 防止重复加载同一个class文件
+  - 保证核心class文件不被篡改
+
+
+
+#### 3 Tomcat类加载机制
+
+改变：没有严格遵从双亲委派机制。
+
+- 先从Bootstrap ClassLoader加载指定的类
+- 未加载到，从/WEB-INF/classes加载
+- 未加载到，从/WEB-INF/lib/*.jar加载
+  - 未加载到，则依次从System、Common、Shared加载
+
+
+
+## Tomcat对HTTPS支持
+
+
+
+HTTP协议是明文传输，不安全，因此HTTPS是用来加强数据传输安全的，传输的时候会对数据进行加密。
+
+
+
+HTTPS和HTTP主要区别：
+
+- HTTPS协议需要向相关机构进行申请SSL证书
+- HTTP默认8080端口，HTTPS默认是8443端口
+- HTTL是具有SSL加密的安全传输协议，对数据的传输进行加密， 效果相当于HTTP的升级版
+- HTTP连接是无状态，不安全的；HTTPS协议是由SSL+HTTP协议构建的课进行加密传输、身份认证的网络协议，比HTTP协议安全
+
+
+
+Tomcat开启HTTPS支持：
+
+- 使用JDK中的keytool工具生成免费的密钥库文件（证书）
+
+```
+keytool -genkey -alias lagou -keyalg RSA -keystore lagou.keystore 
+```
+
+- 配置conf/server.xml
+
+  ```
+  <Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol"    maxThreads="150" schema="https" secure="true" SSLEnabled="true">    <SSLHostConfig>        <Certificate certificateKeystoreFile="/Users/yingdian/workspace/servers/apache-tomcat8.5.50/conf/lagou.keystore" certificateKeystorePassword="lagou123"  type="RSA" />    </SSLHostConfig> </Connector>
+  ```
+
+  
+
+certificateKeystoreFile是上一步生成的证书存放路径；
+
+certificateKeystorePassword是上一步中填写的密码
+
+type是加密算法名称
+
+- 使用HTTS协议访问8443端口：https://localhost:8443/
+
+## Tomcat性能优化
+
+系统性能的衡量指标：
+
+- 响应时间
+- 吞吐量
+
+
+
+Tomcat优化两个方面：
+
+- JVM虚拟机优化（优化内存模型）
+- Tocmat自身配置优化（共享线程池、IO模型）
+
+
+
+优化原则：
+
+- 提供优化思路
+- 没有绝对优的参数值，必须根据自身环境来调整，优化是一个过程
+
+#### 1 虚拟机运行优化
+
+JVM调优主要区域：堆
+
+
+
+主要参数：
+
+- -server 启动Server,以服务端模式运行，建议开启
+- -Xms最小堆内存，建议与-Xmx设置相同参数
+- -Xmx最大堆内存，建议设置为可用内存的80%
+- -XX:MetaspaceSize 元空间初始值
+- XX:MaxMetaspaceSize元空间最大内存
+- -XX:NewRatio年轻代和老年代大小比值，取值为证书，默认为2，不需要修改
+- -XX:SurvivorRatio：Eden区与Surivor区大小比值，默认为8，不需要修改
+
+堆结构：
+
+- 老年代
+- 年轻代
+
+
+
+```
+JAVA_OPTS="-server -Xms2048m -Xmx2048m -XX:MetaspaceSize=256m XX:MaxMetaspaceSize=512m"
+```
+
+
+
+配置地址：
+
+catalina.sh
+
+
+
+垃圾回收器：
+
+- 串行收集器：单线程执行所有垃圾回收工作
+- 并行收集器：以并行方式执行年轻代的垃圾回收，适用于多处理器或多线程硬件上运行的数据量较大的应用
+- 并发收集器：并发的方式执行大部分垃圾回收工作
+- CMS收集器：并发标记清除收集器
+- G1收集器：适用于大容量内存的多核服务器（JDK1.7后才有）
+
+
+
+Tomcat切换垃圾收集器：
+
+增加JAVA_OPTS：
+
+在bin/catalina.sh脚本中，追加如下配置：
+
+```
+JAVA_OPTS=="-XX:+UseConcMarkSweepGC"
+```
+
+参数：
+
+- -XX:+UseSerialGC：启用串行收集器
+- -XX:+UseParallelGC：启用并行垃圾收集器
+- -XX:+UseParNewGC：年轻代采用并行收集器
+- -XX:ParallelGCThreads：年轻代以及老年代垃圾回收试验的线程数
+- XX:+UseConcMarkSweepGC（CMS）：对于老年代，启用CMS垃圾收集器
+- -XX:+UseG1GC：启用G1收集器
+
+#### 2 Tomcat配置调优
+
+- 调整共享线程池
+
+  ![image-20201220120402176](https://pic4.zhimg.com/80/v2-2d45ead01cc019b6863d979c47b0d23b_1440w.jpg)
+
+- 调整tomcat连接器
+
+  ![image-20201220120444757](https://pic3.zhimg.com/80/v2-3d355e4a153384d443c13d07bc9d44f6_1440w.jpg)
+
+- 禁用AJP连接器
+
+![](https://pic3.zhimg.com/80/v2-ad65246e4014b9ea1a66c8b731623e42_1440w.png)
+
+- 调整IO模式：
+
+  ![image-20201220120634544](https://pic1.zhimg.com/80/v2-acd105211c28ee2d723281a61d0535cc_1440w.jpg)
+
+- 动静分离：使用NGINX+TOMCAT相结合的部署方案，NGINX负责静态资源访问，Tomcat负责动态资源处理
