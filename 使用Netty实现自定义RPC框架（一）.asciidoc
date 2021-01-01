@@ -4,7 +4,7 @@
 
 ## 1.	Netty是什么
 
-	> Netty是JBOSS提供的一个异步、基于事件驱动的网络编程框架，大大简化了NIO的开发流程，借助Netty可以快速开发出一个网络应用，知名的Dubbo、ElasticSearch框架内部都使用了Netty。
+> Netty是JBOSS提供的一个异步、基于事件驱动的网络编程框架，大大简化了NIO的开发流程，借助Netty可以快速开发出一个网络应用，知名的Dubbo、ElasticSearch框架内部都使用了Netty。
 
 
 
