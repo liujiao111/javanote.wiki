@@ -51,7 +51,7 @@
 
   如下图所示：
 
-![image-20210101143344624](https://pic2.zhimg.com/80/v2-639aa98955832bfcde2499498b1bb229_720w.jpgg)
+![avatar](https://pic2.zhimg.com/80/v2-639aa98955832bfcde2499498b1bb229_720w.jpg)
 
 一次完整的RPC调用过程：
 
