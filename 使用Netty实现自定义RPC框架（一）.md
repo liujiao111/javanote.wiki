@@ -50,6 +50,7 @@
 - 注册发现中心：服务注册与发现的注册中心
 
   如下图所示：
+
 <img src="https://pic2.zhimg.com/80/v2-639aa98955832bfcde2499498b1bb229_720w.jpg" width="50%">
 
 
