@@ -24,7 +24,7 @@ Dubbo的核心组件：
 - Monitor：统计服务调用次数和调用时间的监控中心；
 - Container：服务运行容器，负责启动、加载、运行服务提供者
 
-![https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fstatic.lsd365.com%2Fupload%2Fimage%2Flingsidao%2F20200321%2F1584782162227498.png&refer=http%3A%2F%2Fstatic.lsd365.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=jpeg?sec=1612438197&t=fee30d4769d8d1273072157c96918b34](https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fstatic.lsd365.com%2Fupload%2Fimage%2Flingsidao%2F20200321%2F1584782162227498.png&refer=http%3A%2F%2Fstatic.lsd365.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=jpeg?sec=1612438197&t=fee30d4769d8d1273072157c96918b34)
+![dubbo组件介绍](https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fstatic.lsd365.com%2Fupload%2Fimage%2Flingsidao%2F20200321%2F1584782162227498.png&refer=http%3A%2F%2Fstatic.lsd365.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=jpeg?sec=1612438197&t=fee30d4769d8d1273072157c96918b34)
 
 调用关系说明：
 
