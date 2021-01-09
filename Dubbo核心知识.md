@@ -1,6 +1,6 @@
 # Dubbo
 
-![https://icweiliimg9.pstatp.com/weili/l/988051136244089040.webp](https://icweiliimg9.pstatp.com/weili/l/988051136244089040.webp)
+![https://img.cos56.com/caiji/mm/201811/3019/20181130194335_260.jpg)
 
 ## Dubbo介绍
 
