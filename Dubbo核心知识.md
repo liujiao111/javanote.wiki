@@ -1,6 +1,6 @@
 # Dubbo
 
-<img src="https://icweiliimg1.pstatp.com/weili/l/919894815608406120.webp"/>
+![https://icweiliimg9.pstatp.com/weili/l/988051136244089040.webp](https://icweiliimg9.pstatp.com/weili/l/988051136244089040.webp)
 
 ## Dubbo介绍
 
