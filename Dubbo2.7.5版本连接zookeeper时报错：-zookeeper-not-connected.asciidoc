@@ -1,0 +1,26 @@
+由于目前使用的dubbo版本是2.7.5，并且使用zookeeper3.5版本作为注册中心，相关配置如下：
+```
+  <dubbo:registry address="zookeeper://106.75.177.44:2181" />
+```
+
+但是在启动过程中，连接zookeeper时一直报错：
+```
+ java.lang.IllegalStateException: zookeeper not connected
+```
+我以为是zookeeper的问题，但是我自己用zkclient客户端代码去连接zookeeper是没问题的，因此问题就证明出在dubbo连接上面，打断点后发现，在`CuratorZookeeperClient`类中设置了连接的超时时间，
+```
+int timeout = url.getParameter("timeout", this.DEFAULT_CONNECTION_TIMEOUT_MS);
+```
+其中默认的超时时间是
+```
+protected int DEFAULT_CONNECTION_TIMEOUT_MS = 5000;
+```
+猜想可能是超时时间不够，于是在配置文件中设置了超时时间
+```
+  <dubbo:registry address="zookeeper://106.75.177.44:2181" timeout="60000"/>
+```
+设置成功后打断点发现timeout还是原来的数字，于是又分析了下获取timeout值的代码，发现这个值不是通过timeout配置获取到的，而是通过zookeeper连接的查询字符串中的timeout获取到的，争取的应该配置成下面这样：
+```
+<dubbo:registry address="zookeeper://106.75.177.44:2181?timeout=600000"/>
+```
+启动后，果然，成功连接上了zookeeper。
