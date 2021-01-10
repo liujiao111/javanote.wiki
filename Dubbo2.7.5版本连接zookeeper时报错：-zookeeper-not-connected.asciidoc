@@ -19,7 +19,7 @@ protected int DEFAULT_CONNECTION_TIMEOUT_MS = 5000;
 ```
   <dubbo:registry address="zookeeper://106.75.177.44:2181" timeout="60000"/>
 ```
-设置成功后打断点发现timeout还是原来的数字，于是又分析了下获取timeout值的代码，发现这个值不是通过timeout配置获取到的，而是通过zookeeper连接的查询字符串中的timeout获取到的，争取的应该配置成下面这样：
+设置成功后打断点发现timeout还是原来的数字，于是又分析了下获取timeout值的代码，发现这个值不是通过timeout配置获取到的，而是通过zookeeper连接的查询字符串中的timeout获取到的，正确的应该配置成下面这样：
 ```
 <dubbo:registry address="zookeeper://106.75.177.44:2181?timeout=600000"/>
 ```
