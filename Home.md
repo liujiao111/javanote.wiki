@@ -39,6 +39,11 @@ https://github.com/liujiao111/javanote/wiki/Zookeeper%E6%A0%B8%E5%BF%83%E7%9F%A5
 
 #### 4.3 Dubbo
 
+[Dubbo核心知识](https://github.com/liujiao111/javanote/wiki/Dubbo%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86)
+
+[Dubbo2.7.5版本连接zookeeper时报错： zookeeper not connected](https://github.com/liujiao111/javanote/wiki/Dubbo2.7.5%E7%89%88%E6%9C%AC%E8%BF%9E%E6%8E%A5zookeeper%E6%97%B6%E6%8A%A5%E9%94%99%EF%BC%9A-zookeeper-not-connected)
+
+
 #### 4.4 Spring Cloud
 
 ## 5. 分布式存储
