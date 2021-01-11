@@ -1,9 +1,9 @@
 ## 1. WEB核心框架剖析
 
 #### 1.1 Mybatis
-[https://github.com/liujiao111/javanote/wiki/Mybatis%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8F%92%E4%BB%B6](https://github.com/liujiao111/javanote/wiki/Mybatis%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8F%92%E4%BB%B6)
+[Mybatis自定义插件](https://github.com/liujiao111/javanote/wiki/Mybatis%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8F%92%E4%BB%B6)
 #### 1.2 Spring
-[https://github.com/liujiao111/javanote/wiki/Spring%E6%A1%86%E6%9E%B6%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86%E7%82%B9](https://github.com/liujiao111/javanote/wiki/Spring%E6%A1%86%E6%9E%B6%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86%E7%82%B9)
+[Spring框架核心知识点](https://github.com/liujiao111/javanote/wiki/Spring%E6%A1%86%E6%9E%B6%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86%E7%82%B9)
 #### 1.3 SpringMVC
 [https://github.com/liujiao111/javanote/wiki/SpringMvc%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0](https://github.com/liujiao111/javanote/wiki/SpringMvc%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0)
 #### 1.4 SpringBoot
