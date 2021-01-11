@@ -20,8 +20,8 @@
 [Tomcat核心知识](https://github.com/liujiao111/javanote/wiki/Tomcat%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86)
 
 ## 3. 分布式集群场景解决方案
-[分布式集群架构中常见问题解决方案]
-(https://github.com/liujiao111/javanote/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%9B%86%E7%BE%A4%E6%9E%B6%E6%9E%84%E4%B8%AD%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88)
+
+[分布式集群架构中常见问题解决方案](https://github.com/liujiao111/javanote/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%9B%86%E7%BE%A4%E6%9E%B6%E6%9E%84%E4%B8%AD%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88)
 
 
 #### 3.1 分布式ID生成方案
