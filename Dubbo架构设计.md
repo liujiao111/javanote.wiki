@@ -3,8 +3,7 @@
 
 
 ## Dubbo调用关系
-![sds](https://pic3.zhimg.com/80/v2-201e18b72d8594d03374c30eff644c6e_720w.jpg)
-![image-20210112095851741](https://pic4.zhimg.com/80/v2-ecee0d971520da024a5a70af1c4d5d9f_720w.jpg)
+![dubbo调用关系](https://pic4.zhimg.com/80/v2-ecee0d971520da024a5a70af1c4d5d9f_720w.jpg)
 
 主要由四个部分组成：
 
@@ -29,9 +28,7 @@ Dubbo启动流程：
 
 ## Dubbo调用链路
 
-![image-20210112145009597](https://pic3.zhimg.com/80/v2-201e18b72d8594d03374c30eff644c6e_720w.jpg)
-
-
+![dubbo调用链路](https://pic3.zhimg.com/80/v2-13ad86a0025d38219af8aec1113ae9e2_720w.jpg)
 
 主要分为三个层：
 
@@ -59,7 +56,7 @@ Dubbo的整体链路调用流程：
 
 ## Dubbo源码整体设计
 
-![image-20210112145929083](C:\Users\liujiao\AppData\Roaming\Typora\typora-user-images\image-20210112145929083.png)
+![dubbo源码整体设计](https://pic3.zhimg.com/80/v2-201e18b72d8594d03374c30eff644c6e_720w.jpg)
 
 Dubbo的源码整体设计与调用链路十分相似，只不过在源码设计图中可以看到各个层有更为详细的层次划分。
 
