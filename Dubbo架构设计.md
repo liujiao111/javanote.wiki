@@ -4,6 +4,9 @@
 
 ## Dubbo调用关系
 
+![dubbo源码整体设计](https://pic3.zhimg.com/80/v2-201e18b72d8594d03374c30eff644c6e_720w.jpg)
+
+
 ![dubbo调用关系](https://pic4.zhimg.com/80/v2-ecee0d971520da024a5a70af1c4d5d9f_720w.jpg)
 
 主要由四个部分组成：
