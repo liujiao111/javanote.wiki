@@ -17,4 +17,12 @@ windows系统里，tomcat默认是使用系统变量JAVA_HOME的jdk版本，如�
 set JAVA_HOME=D:\jdk\jdk1.8.0_31
 set JRE_HOME=D:\jdk\jdk1.8.0_31\jre
 ```
+
+Linux中对应的配置：
+```
+JAVA_HOME=/usr/local/jdk1.8.0_221
+JRE_HOME=/usr/local/jdk1.8.0_221/jre
+```
+
+
 再次查看TOMCAT的JDK版本，版本正常后，运行起来就没错了。
