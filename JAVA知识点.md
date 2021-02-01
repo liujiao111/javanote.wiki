@@ -25,4 +25,7 @@ select * into outfile '/tmp/stationCount1.csv' fields terminated by ',' optional
 gzip -dc catalina-2020-10-19.out.tar.gz | grep --binary-files=text -1 '过滤文本1' | grep '过滤文本2' --color 
 ```
 其中`catalina-2020-10-19.out.tar.gz`就是压缩的日志文件。
+`--color`表示高亮显示搜索文本。
+
+
 
