@@ -19,3 +19,10 @@ select * into outfile '/tmp/stationCount1.csv' fields terminated by ',' optional
 ## linux grep 查询日志
 - 带有某个关键词的查询：grep 关键词 文件名，例如：`grep '11:16' catalina-2021-01-05.out`
 - 同时满足带有多个关键词的查询：`grep '11:16' catalina-2021-01-05.out | grep 'chargingStart.body' | grep '5149013524823798'`
+
+# Linux grep 从压缩归档的日志中过滤信息
+```
+gzip -dc catalina-2020-10-19.out.tar.gz | grep --binary-files=text -1 '过滤文本1' | grep '过滤文本2' --color 
+```
+其中`catalina-2020-10-19.out.tar.gz`就是压缩的日志文件。
+
