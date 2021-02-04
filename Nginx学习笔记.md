@@ -221,6 +221,21 @@ Nginx多进程模型好处：
 - 多进程模型为reload热部署机制提供了支撑。
 
 
+注意点：
+- nginx中转发服务器地址时，最后面/不能少，否则访问出错；
+```
+location /api/ {
+            proxy_pass   http://localhost:9002/;
+        }
+```
+- nginx中转发静态页面到磁盘文件时，需要用'alias'关键字：如：
+```
+location /static/ {
+           alias C:/Users/liujiao/Desktop/yemian/;
+        }
+```
+不能用root，否则访问不到：
+
 
 附录：
 
