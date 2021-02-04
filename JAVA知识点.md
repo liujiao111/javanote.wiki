@@ -28,4 +28,9 @@ gzip -dc catalina-2020-10-19.out.tar.gz | grep --binary-files=text -1 '过滤文
 `--color`表示高亮显示搜索文本。
 
 
-
+# web开发中Response设置cookie不生效：
+需要设置cookie可被访问的路径：
+```
+Cookie cookie = new Cookie("token", token);
+cookie.setPath("/");
+```
