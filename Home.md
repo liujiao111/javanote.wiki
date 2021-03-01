@@ -60,6 +60,9 @@
 
 #### 5.1 Mysql海量数据存储
 
+[MYSQL MHA高可用架构搭建](https://github.com/liujiao111/javanote/wiki/Mysql-MHA%E9%AB%98%E5%8F%AF%E7%94%A8%E6%9E%B6%E6%9E%84%E6%90%AD%E5%BB%BA)
+
+
 #### 5.2 MongoDb
 
 #### 5.3 Neo4j
