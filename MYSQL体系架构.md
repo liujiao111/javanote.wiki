@@ -2,7 +2,7 @@
 
 ### MYSQL体系架构
 
-![image-20210302152801816](C:\Users\liujiao\AppData\Roaming\Typora\typora-user-images\image-20210302152801816.png)
+![image-20210302152801816](https://pic4.zhimg.com/80/v2-b3c49e41e4669e1ed2c799d08b6aa1cd_1440w.png)
 
 - 网络连接层
 
