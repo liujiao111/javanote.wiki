@@ -23,29 +23,29 @@
 
     - 错误日志：默认开启，查看错误日志：
 
-```show VARIABLES like '%log_err%'```
+      ```show VARIABLES like '%log_err%'```
 
     - 通用查询日志：记录一般查询语句
 
-```
+      ```
       show VARIABLES like '%general%'
-```
+      ```
 
     - 二进制日志文件：记录了对MYSQL数据库执行的更改操作，并且记录了语句的发生时间、执行时长，但是不记录select、show等不修改数据库的SQL，主要用于数据库恢复和主从复制。
 
-```
+      ```
       show VARIABLES like '%log_bin%'; //查看bin log是否开启
       show VARIABLES like '%binlog%';//查看bin log参数
       show binary logs; //查看日志文件
-```
+      ```
 
     - 慢查询日志：记录所有执行时间超时的查询SQL，默认是10秒。
 
-```
+      ```
       show VARIABLES like '%slow_query%'; //查看慢查询日志功能是否开启
       show VARIABLES like '%long_query_time%'; //查看超时时间
       set long_query_time=5; //修改默认超时时间
-```
+      ```
 
   - 配置文件：存放MYSQL所有的配置信息文件，如：my.cnf、my.ini等。
 
@@ -67,9 +67,9 @@
 
       查看数据文件存储地址：
 
-```
+      ```
       show VARIABLES like '%datadir%'
-```
+      ```
 
   - PID文件：进程ID文件
 
@@ -269,20 +269,20 @@ show engines; //查看当前数据库支持的引擎信息
 
     - Buffer Pool配置参数
 
-```
+      ```
       show VARIABLES like '%innodb_page_size%' ;//查看page页大小
       show VARIABLES like '%innodb_old%'; //查看lru list中old列表参数
       show VARIABLES like '%innodb_buffer%' ; //查看buffer pool参数
-```
+      ```
 
   ​			建议：将`innodb_buffer_pool_size`设置为总内存大小的60%-80%，将				`innodb_buffer_pool_instances`设置为多个，避免缓存争夺。
 
   - Change Buffer ：写缓冲区（针对增删改），默认占用25%的Buffer Pool空间，最大可调整为50%，调整参数：
 
-  ```
+    ```
     show VARIABLES like '%innodb_change_buffer_max_size%';
     set global innodb_change_buffer_max_size = 30;
-  ```
+    ```
 
     当更新一条记录时，该记录在Buffer Pool存在，则直接在Buffer Pool中修改，一次内存操作。如果该记录在Buffer Pool中不存在（没有命中），会直接在Change Buffer进行一次内存操作，不用再去磁盘查询数据，避免一次磁盘IO。当下次查询数据的时候，会先进行磁盘的读取，再从Change Buffer中读取信息进行合并， 最终载入Buffer Pool。	
 
@@ -292,10 +292,10 @@ show engines; //查看当前数据库支持的引擎信息
 
     Log Buffer空间满时会自动写入磁盘。
 
-  ```
+    ```
     show VARIABLES like '%innodb_log%'; //log buffer配置参数
     show VARIABLES like '%innodb_flush_log%'; //
-  ```
+    ```
 
     innodb_flush_log_at_trx_commit ：控制日志刷新行为，默认为1,取值有：
 
@@ -373,17 +373,17 @@ LRU算法:末尾淘汰法，新数据从链表头部加入，释放空间时从�
 
 - Purge Thread：负责回收已经分配的undo页
 
-```
+  ```
   show VARIABLES like '%innodb_purge_threads%' ;//
-```
+  ```
 
   value大于0表示启用的线程数，为0表示未启用该线程
 
 - Page Cleaner Thread：将脏数据刷新到磁盘，脏数据刷盘后相应的redo log也就可以覆盖，既可以同步数据，又能达到redo log循环使用的目的，会调用write thread线程处理。
 
-```
+  ```
   show VARIABLES like '%innodb_page_cleaners%';
-```
+  ```
 
   
 
@@ -527,56 +527,56 @@ bin log文件操作：
 
 - binlog状态查看：
 
-```
+  ```
   show variables like 'log_bin';
-```
+  ```
 
 - 开启bin log功能：
 
   无法直接在MySQL命令行中修改，需要修改配置文件my.cnf或my.ini配置文件，在[mysqld]下面增加log_bin=mysql_bin_log，重启 MySQL服务。
 
-```
+  ```
   #log-bin=ON
   #log-bin-basename=mysqlbinlog
   binlog-format=ROW
   log-bin=mysqlbinlog
-```
+  ```
 
 - 使用show binlog events命令
 
-```
+  ```
   show binary logs; //等价于show master logs;
   show master status;
   show binlog events;
   show binlog events in 'mysqlbinlog.000001';
-```
+  ```
 
 - 使用mysqlbinlog 命令
 
-```
+  ```
   mysqlbinlog "文件名"
   mysqlbinlog "文件名" > "test.sql"
-```
+  ```
 
 - 使用 binlog 恢复数据
 
-```
+  ```
   //按指定时间恢复
   mysqlbinlog --start-datetime="2020-04-25 18:00:00" --stopdatetime="2020-04-26 00:00:00" mysqlbinlog.000002 | mysql -uroot -p1234
   //按事件位置号恢复
   mysqlbinlog --start-position=154 --stop-position=957 mysqlbinlog.000002
   | mysql -uroot -p1234
-```
+  ```
 
   mysqldump：定期全部备份数据库数据。mysqlbinlog可以做增量备份和恢复操作。
 
 - 删除Binlog文件
 
-```
+  ```
   purge binary logs to 'mysqlbinlog.000001'; //删除指定文件
   purge binary logs before '2020-04-28 00:00:00'; //删除指定时间之前的文件
   reset master; //清除所有文件
-```
+  ```
 
   可以通过设置expire_logs_days参数来启动自动清理功能。默认值为0表示没启用。设置为1表示超 出1天binlog文件会自动删除掉。
 
