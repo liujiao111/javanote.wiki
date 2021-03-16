@@ -70,7 +70,7 @@
 
 #### 5.2 MongoDb
 
-[MongoDb分片复制集群高可用架构搭建](https://github.com/liujiao111/javanote/wiki/Mysql-MHA%E9%AB%98%E5%8F%AF%E7%94%A8%E6%9E%B6%E6%9E%84%E6%90%AD%E5%BB%BA)
+[MongoDb分片复制集群高可用架构搭建](https://github.com/liujiao111/javanote/wiki/Mongo%E9%AB%98%E5%8F%AF%E7%94%A8%E5%88%86%E7%89%87%E5%A4%8D%E5%88%B6%E9%9B%86%E7%BE%A4%E6%9E%B6%E6%9E%84%E6%90%AD%E5%BB%BA%E6%95%99%E7%A8%8B)
 
 
 #### 5.3 Neo4j
