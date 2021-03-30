@@ -85,6 +85,9 @@
 
 #### 6.1 redis
 
+[redis集群高可用架构搭建](https://github.com/liujiao111/javanote/wiki/Redis%E9%AB%98%E5%8F%AF%E7%94%A8%E9%9B%86%E7%BE%A4%E6%90%AD%E5%BB%BA%E6%89%8B%E5%86%8C)
+
+
 #### 6.2 其他缓存组件Guava Cache等
 
 
