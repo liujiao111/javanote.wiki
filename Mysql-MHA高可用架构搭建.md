@@ -98,6 +98,7 @@ rpm -qa|grep mariadb
 ```
 rpm -e mariadb-libs-5.5.60-1.el7_5.x86_64
 ```
+不行的话使用：`yum remove mysql-libs`
 
 如果之前有安装过其他版本的MYSQL，也可以通过上面的命令进行卸载。
 
